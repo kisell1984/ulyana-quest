@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e9e9">
+<title>для уляши ♡</title>
+<style>
+:root{--ink:#46363a;--muted:#806c72;--rose:#c8798c;--paper:#fffaf8;--line:#f0dfe1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f9eeee,#fffaf8 42%,#f7eeee);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#e9c5cc;font-size:clamp(100px,25vw,260px);opacity:.28;transform:rotate(-18deg)}.hero:before{left:-45px;top:8%}.hero:after{right:-35px;bottom:2%;transform:rotate(18deg)}
+.hero-inner{max-width:720px;position:relative;z-index:1}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(52px,12vw,100px);font-weight:400;line-height:.95;margin:22px 0;color:#a95f73}h1 span{display:block;font-size:.42em;letter-spacing:.06em;margin-top:18px;color:#76545e}
+.intro{font-size:clamp(18px,4vw,23px);line-height:1.65;color:#6e5960;max-width:580px;margin:28px auto}
+.scroll{display:inline-block;margin-top:24px;color:#a95f73;text-decoration:none;border:1px solid #dcb4be;border-radius:99px;padding:13px 22px;font:12px Arial,sans-serif;letter-spacing:.12em}
+section{padding:72px 20px}.wrap{max-width:900px;margin:auto}.section-label{text-align:center;color:var(--rose);font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(30px,7vw,48px);font-weight:400;margin:14px 0 34px;color:#875766}
+.letter{max-width:720px;margin:auto;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,6vw,52px);box-shadow:0 16px 50px #9f64700d;font-size:19px;line-height:1.85}
+.letter p{margin:0 0 18px}.sign{color:#a95f73;text-align:right;font-style:italic;margin-top:28px!important}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo{border:0;padding:0;background:#f0e2e4;border-radius:16px;overflow:hidden;cursor:pointer;min-height:170px}.photo img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .35s}.photo:hover img{transform:scale(1.035)}.photo:first-child{grid-column:span 2}.photo:first-child img{aspect-ratio:16/9}
+.end{text-align:center;padding:78px 20px 100px}.end p{font-size:clamp(23px,5vw,34px);line-height:1.5;color:#875766}.heart{font-size:32px;color:#c8798c}
+.lightbox{position:fixed;inset:0;background:#160e12ed;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}.close{position:absolute;right:18px;top:14px;color:white;background:none;border:0;font-size:34px;cursor:pointer}
+footer{text-align:center;padding:24px;color:#a68b92;font:11px Arial,sans-serif;letter-spacing:.12em}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.photo:first-child{grid-column:span 2;grid-row:span 2}.photo:first-child img{height:100%;aspect-ratio:auto}.photo{min-height:220px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">маленькая страница с теплом</div>
+  <h1>для уляши<span>♡</span></h1>
+  <p class="intro">Здесь собраны наши фотографии, воспоминания и слова, которым иногда тесно в обычных сообщениях.</p>
+  <a class="scroll" href="#letter">ОТКРЫТЬ ПИСЬМО ↓</a>
+ </div>
+</header>
+<section id="letter">
+ <div class="wrap">
+  <div class="section-label">несколько важных слов</div>
+  <h2>для тебя</h2>
+  <article class="letter">
+   <p>Уляша, я сделал эту маленькую страницу, чтобы сохранить здесь частичку наших воспоминаний.</p>
+   <p>Я часто вспоминаю наши прогулки, объятия, смешные моменты и даже самые обычные дни, которые рядом с тобой становились особенными. Помню, как мы гуляли по Лиговскому проспекту около Галереи и рассматривали корпусные десерты, как дурачились и радовались мелочам.</p>
+   <p>Спасибо тебе за всё хорошее, что было между нами, за тепло, заботу и моменты, которые я буду беречь. Я понимаю, что важны не только слова, но и поступки. Поэтому мне хочется становиться лучше прежде всего делами, а не обещаниями.</p>
+   <p>Не нужно отвечать на это письмо или чувствовать себя обязанной. Просто пусть оно напомнит тебе о хороших моментах и подарит немного тепла.</p>
+   <p class="sign">с теплом, ♡</p>
+  </article>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="section-label">наши моменты</div>
+  <h2>маленькая фотогалерея</h2>
+  <div class="gallery" id="gallery">
+   <button class="photo"><img src="images/photo-01.jpg" alt="Наше фото 1"></button>
+   <button class="photo"><img src="images/photo-02.jpg" alt="Наше фото 2"></button>
+   <button class="photo"><img src="images/photo-03.jpg" alt="Наше фото 3"></button>
+   <button class="photo"><img src="images/photo-04.jpg" alt="Наше фото 4"></button>
+   <button class="photo"><img src="images/photo-05.jpg" alt="Наше фото 5"></button>
+   <button class="photo"><img src="images/photo-06.jpg" alt="Наше фото 6"></button>
+   <button class="photo"><img src="images/photo-07.jpg" alt="Наше фото 7"></button>
+   <button class="photo"><img src="images/photo-08.jpg" alt="Наше фото 8"></button>
+   <button class="photo"><img src="images/photo-09.jpg" alt="Наше фото 9"></button>
+   <button class="photo"><img src="images/photo-10.jpg" alt="Наше фото 10"></button>
+  </div>
+ </div>
+</section>
+<div class="end"><p>некоторые моменты<br>хочется сохранить навсегда</p><div class="heart">♡</div></div>
+<footer>СДЕЛАНО С ТЕПЛОМ ДЛЯ УЛЯШИ</footer>
+<div class="lightbox" id="lightbox"><button class="close" aria-label="Закрыть">×</button><img alt="Фото крупно"></div>
+<script>
+const box=document.getElementById('lightbox'), big=box.querySelector('img');
+document.querySelectorAll('.photo img').forEach(img=>img.parentElement.addEventListener('click',()=>{big.src=img.src;box.classList.add('open')}));
+function closeBox(){box.classList.remove('open');big.src=''}
+box.querySelector('.close').addEventListener('click',closeBox);
+box.addEventListener('click',e=>{if(e.target===box)closeBox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+</script>
+</body></html>
