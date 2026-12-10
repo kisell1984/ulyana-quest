@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Маленькая история для тебя ♡</title>
+<style>
+:root{--pink:#e88eae;--deep:#a94f75;--pale:#fff0f5;--ink:#654653}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#ffe1ec 0,transparent 35%),radial-gradient(circle at 90% 85%,#f9dce8 0,transparent 32%),linear-gradient(145deg,#fff8fb,#ffedf4);display:flex;align-items:center;justify-content:center}
+main{width:min(100%,560px);background:#ffffffdf;border:1px solid #f5d5e1;border-radius:28px;padding:clamp(22px,6vw,38px);box-shadow:0 18px 55px #b96c8c20;position:relative;overflow:hidden}
+main:before{content:"♡";position:absolute;right:20px;top:8px;font-size:56px;color:#f8d5e2;pointer-events:none}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#c27a96;font-weight:700}
+h1{font-size:clamp(27px,7vw,36px);line-height:1.15;margin:12px 0 16px;color:#a94f75}
+p{line-height:1.7;font-size:16px;white-space:pre-line}
+.progress{height:6px;background:#f8e1e9;border-radius:9px;overflow:hidden;margin:22px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e99bb7,#c66b91);transition:width .25s}
+.question{font-size:18px;font-weight:600;line-height:1.55;margin:22px 0}
+input{width:100%;padding:16px;border:1px solid #edc6d5;border-radius:15px;background:#fffafd;font-size:16px;color:var(--ink);outline:none}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f8dce7}
+button{border:0;border-radius:15px;padding:15px 20px;font-size:15px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#e99bb7,#d77e9f);color:white;box-shadow:0 8px 18px #d77e9f35}
+button.secondary{background:#fff0f5;color:#a94f75;box-shadow:none;border:1px solid #f1cfdd}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{flex:1}
+.feedback{min-height:28px;color:#a94f75;font-size:14px;margin-top:12px;line-height:1.5}
+.heart{color:#d77e9f}
+.center{text-align:center}
+.small{font-size:13px;color:#a9798d}
+.hidden{display:none}
+.finaltext{background:#fff6f9;border:1px solid #f5dce6;padding:17px;border-radius:18px;margin:18px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker" id="kicker">маленький квест ♡</div>
+<div class="progress"><span id="bar"></span></div>
+<section id="screen"></section>
+</main>
+<script>
+const riddles = [
+ {q:"У каждой истории есть своё начало. Именно там состоялись наши первые прогулки, первые встречи и появились первые воспоминания. Как называется это место?",a:["выборг"]},
+ {q:"Иногда для счастья не нужны красивые рестораны и дорогие заведения. Достаточно места, где мы могли просто сидеть, разговаривать и проводить время вместе. Какое это место?",a:["макдональдс","макдоналдс","макдональдс"]},
+ {q:"Сколько раз мы доставали телефоны, включали камеру, придумывали идеи и снимали короткие видео? Как называется место, которое помнит столько наших TikTok?",a:["финляндский","финляндский вокзал"]},
+ {q:"Есть дни, которые становятся особенными не просто так. Один из них навсегда останется началом нашей общей истории. Какого числа это произошло?",a:["15 августа","15августа","15.08","15/08","15 августа"]},
+ {q:"Есть одно место в Выборге, которое навсегда связано с нашим первым поцелуем. Где это было?",a:["около вокзала в выборге","около вокзала","на вокзале","в выборге","возле вокзала","у вокзала","рядом с вокзалом","около выборгского вокзала","выборгский вокзал","возле вокзала в выборге"]},
+ {q:"У нас есть свой маленький «ребёночек». Сколько дней он уже с нами?",a:["162","162 дня","162дня","162 день","сто шестьдесят два","сто шестьдесят два дня"]},
+ {q:"Как я чаще всего тебя называю?",a:["бусинка","моя бусинка","зайка","моя зайка","девочка моя"]}
+];
+const pages = [
+ {title:"Ты прошла весь путь! ♡",text:"Моя Бусинка, ты справилась со всеми загадками!\n\nИ это только начало...\n\nЯ приготовил для тебя кое-что особенное. Надеюсь, эта маленькая история подарит тебе улыбку и немного тепла."},
+ {title:"Немного о тебе ♡",text:"Знаешь, я хочу, чтобы ты никогда не забывала, насколько ты особенная. Мне хочется, чтобы ты чаще улыбалась, радовалась мелочам, исполняла свои желания и никогда не сомневалась в том, что заслуживаешь всего самого прекрасного.\n\nСпасибо тебе за все моменты, за искренние улыбки, за разговоры, за воспоминания и за то тепло, которое ты подарила мне.\n\nТы действительно очень дорогой для меня человек. ♡"},
+ {title:"Наши маленькие истории ♡",text:"Знаешь, иногда самые обычные моменты становятся самыми дорогими воспоминаниями.\n\nВыборг — наши первые прогулки, встречи и моменты, с которых всё начиналось. Как же много всего осталось в памяти.\n\nМакдональдс — наше любимое место для посиделок, разговоров и времени вдвоём. Казалось бы, обычное место, но для нас оно стало особенным.\n\nФинляндский — наши TikTok, смешные моменты и маленькие безумства, которые теперь хочется пересматривать с улыбкой.\n\n15 августа — дата, с которой началась наша история отношений. И воспоминание, которое всегда будет занимать особенное место.\n\nНекоторые моменты хочется проживать снова и снова. ♡"},
+ {title:"И напоследок…",text:"Бусинка, я сделал этот небольшой квест, чтобы подарить тебе несколько приятных минут и напомнить о моментах, которые для меня дороги.\n\nСпасибо за нашу историю, за всё хорошее, что в ней было, и за воспоминания, которые останутся со мной. Я искренне желаю тебе побольше счастливых дней, спокойствия, улыбок и исполнения всего, о чём ты мечтаешь.\n\nПусть у тебя всегда будет повод улыбнуться. Береги себя. ♡\n\nС теплом, для тебя ♡"},
+ {title:"Ещё одно маленькое письмо ♡",text:"И ещё кое-что, что мне хотелось оставить именно здесь.\n\nЕсли ты дошла до этой страницы, значит, ты прошла весь наш маленький путь воспоминаний. Я хотел оставить здесь не просьбу и не ожидание чего-то в ответ, а просто несколько искренних слов.\n\nСпасибо за моменты, в которых было тепло, за смех, за наши маленькие традиции и за то, что однажды мы стали частью жизни друг друга.\n\nЯ не знаю, какие страницы ждут нас впереди, но очень хочу, чтобы у тебя всё складывалось хорошо. Пусть рядом будут люди, с которыми спокойно, пусть сбывается задуманное и пусть поводов улыбаться будет как можно больше.\n\nТы заслуживаешь бережного отношения, душевного спокойствия и большого счастья. А всё хорошее, что было в нашей истории, для меня по-настоящему ценно.\n\nБереги себя, Бусинка. ♡"}
+];
+let step=0, wrong=0, letterOpen=false;
+const screen=document.getElementById('screen'),bar=document.getElementById('bar'),kicker=document.getElementById('kicker');
+function norm(s){return s.toLowerCase().trim().replace(/[.,!?«»"'’]/g,'').replace(/\s+/g,' ')}
+function render(){
+ bar.style.width=(step/riddles.length*100)+'%';
+ kicker.textContent=step<riddles.length?'вопрос '+(step+1)+' из '+riddles.length:'маленькая история ♡';
+ if(step<riddles.length){
+  const r=riddles[step];
+  screen.innerHTML=`<h1>Вспомним кое-что…</h1><div class="question">${r.q}</div><input id="answer" placeholder="Напиши свой ответ…" autocomplete="off"><div class="actions"><button id="check">Ответить ♡</button></div><div class="feedback" id="feedback"></div><div class="small">Не торопись, вспоминай спокойно.</div>`;
+  const inp=document.getElementById('answer');inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  document.getElementById('check').onclick=check;
+ }else if(step<riddles.length+pages.length-1){
+  const p=pages[step-riddles.length];
+  screen.innerHTML=`<div class="center"><div class="heart">♡　♡　♡</div><h1>${p.title}</h1></div><div class="finaltext">${p.text}</div><div class="actions"><button id="next">Дальше ♡</button></div>`;
+  document.getElementById('next').onclick=()=>{step++;render()};
+ }else{
+  const p=pages[pages.length-1];
+  screen.innerHTML=`<div class="center"><div class="heart">♡　♡　♡</div><h1>И напоследок…</h1><div class="finaltext">${pages[3].text}</div><button id="letter" class="secondary">Открыть ещё одно маленькое письмо ♡</button><div id="letterbox" class="finaltext ${letterOpen?'':'hidden'}">${p.text}</div></div>`;
+  document.getElementById('letter').onclick=()=>{letterOpen=true;document.getElementById('letterbox').classList.remove('hidden');document.getElementById('letter').textContent='Письмо открыто ♡'};
+ }
+}
+function check(){
+ const value=norm(document.getElementById('answer').value);
+ const accepted=riddles[step].a.map(norm);
+ const fb=document.getElementById('feedback');
+ if(accepted.includes(value)){step++;wrong=0;render()}
+ else{wrong++;fb.textContent=wrong>=3?'Если нужна подсказка, можешь обратиться ко мне за помощью. ♡':'Кажется, не совсем так. Попробуй ещё раз ♡'}
+}
+render();
+</script>
+</body>
+</html>
