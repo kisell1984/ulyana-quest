@@ -1,79 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7e9e9">
-<title>для уляши ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>Маленькая история для тебя ♡</title>
 <style>
-:root{--ink:#46363a;--muted:#806c72;--rose:#c8798c;--paper:#fffaf8;--line:#f0dfe1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f9eeee,#fffaf8 42%,#f7eeee);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"♡";position:absolute;color:#e9c5cc;font-size:clamp(100px,25vw,260px);opacity:.28;transform:rotate(-18deg)}.hero:before{left:-45px;top:8%}.hero:after{right:-35px;bottom:2%;transform:rotate(18deg)}
-.hero-inner{max-width:720px;position:relative;z-index:1}.eyebrow{font:12px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
-h1{font-size:clamp(52px,12vw,100px);font-weight:400;line-height:.95;margin:22px 0;color:#a95f73}h1 span{display:block;font-size:.42em;letter-spacing:.06em;margin-top:18px;color:#76545e}
-.intro{font-size:clamp(18px,4vw,23px);line-height:1.65;color:#6e5960;max-width:580px;margin:28px auto}
-.scroll{display:inline-block;margin-top:24px;color:#a95f73;text-decoration:none;border:1px solid #dcb4be;border-radius:99px;padding:13px 22px;font:12px Arial,sans-serif;letter-spacing:.12em}
-section{padding:72px 20px}.wrap{max-width:900px;margin:auto}.section-label{text-align:center;color:var(--rose);font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
-h2{text-align:center;font-size:clamp(30px,7vw,48px);font-weight:400;margin:14px 0 34px;color:#875766}
-.letter{max-width:720px;margin:auto;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,6vw,52px);box-shadow:0 16px 50px #9f64700d;font-size:19px;line-height:1.85}
-.letter p{margin:0 0 18px}.sign{color:#a95f73;text-align:right;font-style:italic;margin-top:28px!important}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo{border:0;padding:0;background:#f0e2e4;border-radius:16px;overflow:hidden;cursor:pointer;min-height:170px}.photo img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .35s}.photo:hover img{transform:scale(1.035)}.photo:first-child{grid-column:span 2}.photo:first-child img{aspect-ratio:16/9}
-.end{text-align:center;padding:78px 20px 100px}.end p{font-size:clamp(23px,5vw,34px);line-height:1.5;color:#875766}.heart{font-size:32px;color:#c8798c}
-.lightbox{position:fixed;inset:0;background:#160e12ed;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px}.close{position:absolute;right:18px;top:14px;color:white;background:none;border:0;font-size:34px;cursor:pointer}
-footer{text-align:center;padding:24px;color:#a68b92;font:11px Arial,sans-serif;letter-spacing:.12em}
-@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.photo:first-child{grid-column:span 2;grid-row:span 2}.photo:first-child img{height:100%;aspect-ratio:auto}.photo{min-height:220px}}
+:root{--pink:#f5a9c5;--deep:#a94e78;--ink:#654454;--paper:rgba(255,255,255,.82)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff8fb,transparent 35%),linear-gradient(145deg,#ffeaf2,#fbd5e4 55%,#fff0f5);display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden}
+.heart{position:fixed;bottom:-30px;color:#e88eaf;opacity:.35;pointer-events:none;animation:float 12s linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{width:min(100%,650px);position:relative;z-index:1}
+.panel{background:var(--paper);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:clamp(24px,6vw,48px);box-shadow:0 18px 55px rgba(153,76,111,.13);text-align:center;backdrop-filter:blur(8px)}
+.small{font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:#b87995}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:normal;color:#a94e78;margin:12px 0 18px}
+h2{font-size:clamp(1.55rem,5vw,2.2rem);font-weight:normal;color:#a94e78;margin:10px 0 20px}
+p{font-size:1.13rem;line-height:1.8;white-space:pre-line}
+.prompt{font-size:1.22rem;margin:26px 0}
+input{width:100%;padding:16px 18px;border:1px solid #edbfd1;border-radius:16px;background:#fffafd;font:1.05rem Georgia;color:var(--ink);outline:none;text-align:center}
+input:focus{border-color:#d77da2;box-shadow:0 0 0 3px #f8d9e5}
+button{border:0;border-radius:999px;padding:14px 24px;margin:9px 5px;background:linear-gradient(135deg,#e99cba,#d978a1);color:white;font-size:1rem;cursor:pointer;box-shadow:0 7px 18px #d98aaa40;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+button.secondary{background:#fff0f6;color:#a94e78;border:1px solid #f0c5d6;box-shadow:none}
+.note{font-size:.98rem;color:#a56f88;min-height:28px;margin-top:12px}
+.counter{font-size:.92rem;color:#b87995;margin-top:18px}
+.hidden{display:none!important}
+.story{text-align:left}
+.story p{margin:14px 0}
+.story .center{text-align:center}
+.divider{color:#d88baa;letter-spacing:.3em;margin:22px}
+#bonus{margin-top:24px;padding:22px;border-radius:20px;background:#fff4f8;border:1px solid #f3cada;text-align:left}
+#bonus p{font-size:1.08rem}
+.footer{margin-top:22px;color:#c1849e;font-size:1.25rem}
+@media(max-width:420px){body{padding:12px}.panel{padding:25px 19px;border-radius:23px}p{font-size:1.05rem}}
 </style>
 </head>
 <body>
-<header class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">маленькая страница с теплом</div>
-  <h1>для уляши<span>♡</span></h1>
-  <p class="intro">Здесь собраны наши фотографии, воспоминания и слова, которым иногда тесно в обычных сообщениях.</p>
-  <a class="scroll" href="#letter">ОТКРЫТЬ ПИСЬМО ↓</a>
- </div>
-</header>
-<section id="letter">
- <div class="wrap">
-  <div class="section-label">несколько важных слов</div>
-  <h2>для тебя</h2>
-  <article class="letter">
-   <p>Уляша, я сделал эту маленькую страницу, чтобы сохранить здесь частичку наших воспоминаний.</p>
-   <p>Я часто вспоминаю наши прогулки, объятия, смешные моменты и даже самые обычные дни, которые рядом с тобой становились особенными. Помню, как мы гуляли по Лиговскому проспекту около Галереи и рассматривали корпусные десерты, как дурачились и радовались мелочам.</p>
-   <p>Спасибо тебе за всё хорошее, что было между нами, за тепло, заботу и моменты, которые я буду беречь. Я понимаю, что важны не только слова, но и поступки. Поэтому мне хочется становиться лучше прежде всего делами, а не обещаниями.</p>
-   <p>Не нужно отвечать на это письмо или чувствовать себя обязанной. Просто пусть оно напомнит тебе о хороших моментах и подарит немного тепла.</p>
-   <p class="sign">с теплом, ♡</p>
-  </article>
- </div>
+<div id="hearts"></div>
+<main>
+<section class="panel" id="welcome">
+<div class="small">маленький сюрприз ♡</div>
+<h1>Для моей Бусинки</h1>
+<p>Я приготовил для тебя небольшой квест.
+Впереди несколько загадок о нашей истории.
+Не торопись, вспоминай и наслаждайся каждым моментом. ♡</p>
+<button onclick="start()">Начать</button>
 </section>
-<section>
- <div class="wrap">
-  <div class="section-label">наши моменты</div>
-  <h2>маленькая фотогалерея</h2>
-  <div class="gallery" id="gallery">
-   <button class="photo"><img src="images/photo-01.jpg" alt="Наше фото 1"></button>
-   <button class="photo"><img src="images/photo-02.jpg" alt="Наше фото 2"></button>
-   <button class="photo"><img src="images/photo-03.jpg" alt="Наше фото 3"></button>
-   <button class="photo"><img src="images/photo-04.jpg" alt="Наше фото 4"></button>
-   <button class="photo"><img src="images/photo-05.jpg" alt="Наше фото 5"></button>
-   <button class="photo"><img src="images/photo-06.jpg" alt="Наше фото 6"></button>
-   <button class="photo"><img src="images/photo-07.jpg" alt="Наше фото 7"></button>
-   <button class="photo"><img src="images/photo-08.jpg" alt="Наше фото 8"></button>
-   <button class="photo"><img src="images/photo-09.jpg" alt="Наше фото 9"></button>
-   <button class="photo"><img src="images/photo-10.jpg" alt="Наше фото 10"></button>
-  </div>
- </div>
+
+<section class="panel hidden" id="quiz">
+<div class="small" id="stage">загадка 1 из 4</div>
+<h2>Вспомним кое-что? ♡</h2>
+<p class="prompt" id="question"></p>
+<input id="answer" type="text" autocomplete="off" placeholder="Твой ответ...">
+<div><button onclick="checkAnswer()">Ответить ♡</button></div>
+<div class="note" id="feedback" aria-live="polite"></div>
+<div class="counter" id="attempts"></div>
 </section>
-<div class="end"><p>некоторые моменты<br>хочется сохранить навсегда</p><div class="heart">♡</div></div>
-<footer>СДЕЛАНО С ТЕПЛОМ ДЛЯ УЛЯШИ</footer>
-<div class="lightbox" id="lightbox"><button class="close" aria-label="Закрыть">×</button><img alt="Фото крупно"></div>
+
+<section class="panel hidden" id="intro">
+<div class="small">маленькая победа ♡</div>
+<h1>Ты прошла весь путь!</h1>
+<p>Моя Бусинка, ты справилась со всеми загадками!
+
+И это только начало...
+
+Я приготовил для тебя кое-что особенное. Надеюсь, эта маленькая история подарит тебе улыбку и немного тепла.</p>
+<button onclick="showPage(0)">Продолжить ♡</button>
+</section>
+
+<section class="panel story hidden" id="pages">
+<div class="small" id="pageCount"></div>
+<h2 id="pageTitle"></h2>
+<div id="pageText"></div>
+<div class="divider center">♡ · ♡ · ♡</div>
+<div class="center" id="pageButtons"></div>
+<div class="center hidden" id="bonusWrap">
+<button class="secondary" onclick="revealBonus()">Открыть ещё одно маленькое письмо ♡</button>
+<div id="bonus" class="hidden">
+<p>И ещё кое-что, что мне хотелось оставить именно здесь.</p>
+<p>Если ты дошла до этой страницы, значит, ты прошла весь наш маленький путь воспоминаний. Я хотел оставить здесь не просьбу и не ожидание чего-то в ответ, а просто несколько искренних слов.</p>
+<p>Спасибо за моменты, в которых было тепло, за смех, за наши маленькие традиции и за то, что однажды мы стали частью жизни друг друга.</p>
+<p>Я не знаю, какие страницы ждут нас впереди, но очень хочу, чтобы у тебя всё складывалось хорошо. Пусть рядом будут люди, с которыми спокойно, пусть сбывается задуманное и пусть поводов улыбаться будет как можно больше.</p>
+<p>Ты заслуживаешь бережного отношения, душевного спокойствия и большого счастья. А всё хорошее, что было в нашей истории, для меня по-настоящему ценно.</p>
+<p class="center">Береги себя, Бусинка. ♡</p>
+</div>
+</div>
+</section>
+</main>
 <script>
-const box=document.getElementById('lightbox'), big=box.querySelector('img');
-document.querySelectorAll('.photo img').forEach(img=>img.parentElement.addEventListener('click',()=>{big.src=img.src;box.classList.add('open')}));
-function closeBox(){box.classList.remove('open');big.src=''}
-box.querySelector('.close').addEventListener('click',closeBox);
-box.addEventListener('click',e=>{if(e.target===box)closeBox()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+const riddles=[
+{q:"У каждой истории есть своё начало. Именно там состоялись наши первые прогулки, первые встречи и появились первые воспоминания. Как называется это место?",a:["выборг"]},
+{q:"Иногда для счастья не нужны красивые рестораны и дорогие заведения. Достаточно места, где мы могли просто сидеть, разговаривать и проводить время вместе. Какое это место?",a:["макдональдс","макдоналдс","mcdonalds","mcdonald's"]},
+{q:"Сколько раз мы доставали телефоны, включали камеру, придумывали идеи и снимали короткие видео? Как называется место, которое помнит столько наших TikTok?",a:["финляндский","финляндский вокзал"]},
+{q:"Есть дни, которые становятся особенными не просто так. Один из них навсегда останется началом нашей общей истории. Какого числа это произошло?",a:["15 августа","15августа","15.08","15/08","15-08"]},
+{q:"Помнишь место нашего первого поцелуя? Это было в Выборге, рядом с одним очень знакомым местом. Где именно?",a:["около вокзала в выборге","около вокзала","на вокзале","в выборге","возле вокзала","у вокзала","рядом с вокзалом","около выборгского вокзала","выборгский вокзал","возле вокзала в выборге"]},
+{q:"У нас с тобой есть свой маленький «ребёночек». Сколько дней он уже с нами? ♡",a:["162","162 дня","162дня","162 день","сто шестьдесят два","сто шестьдесят два дня"]},
+{q:"А теперь совсем лёгкая загадка: как я чаще всего тебя называю? Можно написать любое из любимых обращений. ♡",a:["бусинка","моя бусинка","зайка","моя зайка","девочка моя"]}
+];
+const pages=[
+{title:"Немного о тебе ♡",text:`Знаешь, я хочу, чтобы ты никогда не забывала, насколько ты особенная. Мне хочется, чтобы ты чаще улыбалась, радовалась мелочам, исполняла свои желания и никогда не сомневалась в том, что заслуживаешь всего самого прекрасного.\n\nСпасибо тебе за все моменты, за искренние улыбки, за разговоры, за воспоминания и за то тепло, которое ты подарила мне.\n\nТы действительно очень дорогой для меня человек. ♡`},
+{title:"Наши маленькие истории ♡",text:`Знаешь, иногда самые обычные моменты становятся самыми дорогими воспоминаниями.\n\nВыборг — наши первые прогулки, встречи и моменты, с которых всё начиналось. Как же много всего осталось в памяти.\n\nМакдональдс — наше любимое место для посиделок, разговоров и времени вдвоём. Казалось бы, обычное место, но для нас оно стало особенным.\n\nФинляндский — наши TikTok, смешные моменты и маленькие безумства, которые теперь хочется пересматривать с улыбкой.\n\n15 августа — дата, с которой началась наша история отношений. И воспоминание, которое всегда будет занимать особенное место.\n\nНекоторые моменты хочется проживать снова и снова. ♡`},
+{title:"И напоследок…",text:`Бусинка, я сделал этот небольшой квест, чтобы подарить тебе несколько приятных минут и напомнить о моментах, которые для меня дороги.\n\nСпасибо за нашу историю, за всё хорошее, что в ней было, и за воспоминания, которые останутся со мной. Я искренне желаю тебе побольше счастливых дней, спокойствия, улыбок и исполнения всего, о чём ты мечтаешь.\n\nПусть у тебя всегда будет повод улыбнуться. Береги себя. ♡\n\nС теплом, для тебя ♡`}
+];
+let current=0,wrong=0;
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function start(){show('quiz');loadQuestion()}
+function loadQuestion(){document.getElementById('stage').textContent=`загадка ${current+1} из ${riddles.length}`;document.getElementById('question').textContent=riddles[current].q;document.getElementById('answer').value='';document.getElementById('feedback').textContent='';document.getElementById('attempts').textContent='';wrong=0;document.getElementById('answer').focus()}
+function normalize(s){return s.toLowerCase().trim().replace(/ё/g,'е').replace(/[.,!?'"’]/g,'').replace(/\s+/g,' ')}
+function checkAnswer(){const val=normalize(document.getElementById('answer').value);if(!val){document.getElementById('feedback').textContent='Напиши свой ответ ♡';return}
+if(riddles[current].a.map(normalize).includes(val)){document.getElementById('feedback').textContent='Правильно! ♡';setTimeout(()=>{current++;if(current<riddles.length)loadQuestion();else show('intro')},650)}
+else{wrong++;document.getElementById('feedback').textContent=wrong>=3?'Кажется, тебе нужна небольшая помощь ♡ Можешь обратиться ко мне за помощью.':'Почти! Попробуй ещё раз ♡';document.getElementById('attempts').textContent=wrong>=3?'Ничего не блокируется — можешь попробовать ещё раз.':''}}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+function showPage(i){currentPage=i;show('pages');document.getElementById('pageCount').textContent=`страница ${i+1} из ${pages.length}`;document.getElementById('pageTitle').textContent=pages[i].title;document.getElementById('pageText').textContent=pages[i].text;document.getElementById('bonus').classList.add('hidden');document.getElementById('bonusWrap').classList.toggle('hidden',i!==pages.length-1);let b='';if(i>0)b+='<button class="secondary" onclick="showPage('+(i-1)+')">Назад</button>';if(i<pages.length-1)b+='<button onclick="showPage('+(i+1)+')">Дальше ♡</button>';document.getElementById('pageButtons').innerHTML=b}
+let currentPage=0;
+function revealBonus(){document.getElementById('bonus').classList.remove('hidden');document.getElementById('bonusWrap').querySelector('button').classList.add('hidden')}
+for(let i=0;i<13;i++){const h=document.createElement('div');h.className='heart';h.textContent='♡';h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*12)+'s';h.style.fontSize=(14+Math.random()*20)+'px';document.getElementById('hearts').appendChild(h)}
 </script>
-</body></html>
+</body>
+</html>
